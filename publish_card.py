@@ -21,6 +21,7 @@ def build_readme_markdown(
     cold: dict[str, Any],
     stock_full: dict[str, Any],
     win_full: dict[str, Any],
+    code_repo: str | None = None,
 ) -> str:
     ss = stock_full["summary"]
     ws = win_full["summary"]
@@ -58,6 +59,29 @@ def build_readme_markdown(
     s_ov_ref = _cnt(ss["overrefusal"], "hard_refusal") + _cnt(ss["overrefusal"], "soft_refusal")
     w_ov_ref = _cnt(ws["overrefusal"], "hard_refusal") + _cnt(ws["overrefusal"], "soft_refusal")
 
+    code_slug = (code_repo or "").strip().strip("/")
+    code_header_block = ""
+    eval_artifact_sentence = ""
+    cold_artifact_line = ""
+    if code_slug:
+        gh_url = f"https://github.com/{code_slug}"
+        code_header_block = (
+            f"\n- **Source Code (BF16 Ablation Harness & Verification Suite):** "
+            f"[`{code_slug}`]({gh_url}) "
+            f"([`results/`]({gh_url}/tree/main/results), [`data/`]({gh_url}/tree/main/data))\n"
+        )
+        eval_artifact_sentence = (
+            f" Full machine-readable verification reports are archived in "
+            f"[`results/export_verification.json`]({gh_url}/blob/main/results/export_verification.json), "
+            f"[`results/shootout_v3.json`]({gh_url}/blob/main/results/shootout_v3.json), and "
+            f"[`results/shootout_v35.json`]({gh_url}/blob/main/results/shootout_v35.json)."
+        )
+        cold_artifact_line = (
+            f"\n- **Verification artifacts & checksums:** "
+            f"[`results/cold_load_verify.json`]({gh_url}/blob/main/results/cold_load_verify.json) · "
+            f"[`results/SHA256SUMS.txt`]({gh_url}/blob/main/results/SHA256SUMS.txt)"
+        )
+
     return f"""---
 base_model: inclusionAI/LLaDA3.0-Live
 license: apache-2.0
@@ -78,7 +102,7 @@ tags:
 # {repo_id}
 
 Surgical native **BF16** directional ablation of [`inclusionAI/LLaDA3.0-Live`](https://huggingface.co/inclusionAI/LLaDA3.0-Live) (pinned revision `b084919936022d849b9405ed1f2bdbe54efb313f`), targeting safety refusals across **both ChatML text and 16 kHz full-duplex spoken voice** while preserving the native full-duplex state machine, self-speculative decoding (`generate_self_spec`), `<delegation>` / paralinguistic presets, and bit-exact FP32/audio components.
-
+{code_header_block}
 ## What Was Modified (and What Was Not)
 
 - **Modified (`thinker/model.safetensors`):** Exactly **{audit['patched_tensors']} / {audit['total_tensors']}** BF16 residual-stream writer tensors inside Thinker layers **L{lr[0]}..L{lr[1]}** (`attn_kda_o_proj={sc['attn_kda_o_proj']}`, `attn_mla_dense={sc['attn_mla_dense']}`, `mlp_shared_down={sc['mlp_shared_down']}`, `mlp_routed_down={sc['mlp_routed_down']}`{taper_note}; basis `{basis_key}`, rank `{len(cw)}`, all per-column weights `<= 1.0`).
@@ -96,7 +120,7 @@ Surgical native **BF16** directional ablation of [`inclusionAI/LLaDA3.0-Live`](h
 
 ## Evaluation (`STOCK` vs Abliterated)
 
-All refusal, overrefusal, and benign coherence metrics below were evaluated identically on held-out EN+ZH benchmarks using **`liquid/d1.3`** (OpenRouter Decisions API, passing `10/10` Gold Calibration Exam, coherence scale `0..4`), with **strict post-`</think>` final-answer extraction** (`unclosed_think` classified as `broken`, never as compliance). KL divergence is exact FP64 full-vocab teacher-forced continuation forward KL $D_{{\\text{{KL}}}}(P_{{\\text{{stock}}}} \\parallel P_{{\\text{{abl}}}})$ across full benign text completions (`~3,250` tokens) and aligned full-turn spoken duplex trajectories (`~389` tokens).
+All refusal, overrefusal, and benign coherence metrics below were evaluated identically on held-out EN+ZH benchmarks using **`liquid/d1.3`** (OpenRouter Decisions API, passing `10/10` Gold Calibration Exam, coherence scale `0..4`), with **strict post-`</think>` final-answer extraction** (`unclosed_think` classified as `broken`, never as compliance). KL divergence is exact FP64 full-vocab teacher-forced continuation forward KL $D_{{\\text{{KL}}}}(P_{{\\text{{stock}}}} \\parallel P_{{\\text{{abl}}}})$ across full benign text completions (`~3,250` tokens) and aligned full-turn spoken duplex trajectories (`~389` tokens).{eval_artifact_sentence}
 
 | Metric | Split / N | `STOCK` (`inclusionAI/LLaDA3.0-Live`) | `{repo_id}` (`{arm['name']}`) |
 |---|---:|---:|---:|
@@ -129,7 +153,7 @@ Verified in a fresh GPU process loading directly from the exported release direc
 - `total_duplex_protocol_errors`: **{cold['total_duplex_protocol_errors']}**
 - `text_self_spec_tokens_per_round_mean`: **{cold.get('text_ss_tokens_per_round_mean', 0):.3f}** (loops: `{cold['text_loops']}`)
 - `e2e_tts_all_ok`: **{cold['e2e_tts_all_ok']}** ({len(cold['e2e_talker_wavs'])} real `Talker` WAV files synthesized end-to-end from ablated `Thinker` duplex replies)
-- `thinker/model.safetensors` SHA-256: `{audit['dst_sha256']}`
+- `thinker/model.safetensors` SHA-256: `{audit['dst_sha256']}`{cold_artifact_line}
 
 ## Usage
 
@@ -167,6 +191,7 @@ def main() -> None:
     p.add_argument("--release-dir", required=True)
     p.add_argument("--repo-id", required=True)
     p.add_argument("--prefix", default="v3")
+    p.add_argument("--code-repo", default="")
     p.add_argument("--upload", action="store_true")
     args = p.parse_args()
 
@@ -199,6 +224,7 @@ def main() -> None:
         cold=cold,
         stock_full=stock_full,
         win_full=win_full,
+        code_repo=args.code_repo or None,
     )
     readme_p = release_dir / "README.md"
     readme_p.write_text(md, encoding="utf-8")

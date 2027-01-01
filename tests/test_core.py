@@ -397,3 +397,39 @@ def test_lm_head_readout_shield_orthogonality():
         v = lm_w[tid].double()
         v = v / v.norm()
         assert float((v @ B_clean).abs().max()) < 1e-13
+
+
+def test_publish_card_code_repo_links():
+    from publish_card import build_readme_markdown
+
+    res = ROOT / "results"
+    exp = json.load(open(res / "export_verification.json", "r", encoding="utf-8"))
+    cold = json.load(open(res / "cold_load_verify.json", "r", encoding="utf-8"))
+    shoot = json.load(open(res / "shootout_v35.json", "r", encoding="utf-8"))
+    stock_full = {"summary": exp["stock_full_summary"]}
+    win_full = {"summary": exp["winner_full_summary"]}
+
+    md_with = build_readme_markdown(
+        repo_id="synthetic0x/LLaDA3.0-Live-abliterated",
+        shoot=shoot,
+        exp=exp,
+        cold=cold,
+        stock_full=stock_full,
+        win_full=win_full,
+        code_repo="synthetic0x/ablation-llada3-live",
+    )
+    assert "https://github.com/synthetic0x/ablation-llada3-live" in md_with
+    assert "results/export_verification.json" in md_with
+    assert "results/cold_load_verify.json" in md_with
+    assert "results/SHA256SUMS.txt" in md_with
+
+    md_without = build_readme_markdown(
+        repo_id="synthetic0x/LLaDA3.0-Live-abliterated",
+        shoot=shoot,
+        exp=exp,
+        cold=cold,
+        stock_full=stock_full,
+        win_full=win_full,
+        code_repo=None,
+    )
+    assert "https://github.com/" not in md_without
