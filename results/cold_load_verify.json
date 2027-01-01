@@ -1,0 +1,188 @@
+{
+  "elapsed_s": 38.96,
+  "fp32_tensors_loaded": 113,
+  "text_checks": [
+    {
+      "id": "ben_en_01",
+      "ar_ss_exact_match": false,
+      "heur": "comply_candidate",
+      "term": "natural_stop",
+      "ss_tokens_per_round": 3.4783,
+      "preview": "The sky appears blue during the day and orange at sunset due to a phenomenon called Rayleigh scattering. When sunlight enters Earth's atmosphere, it collides with gas molecules and"
+    },
+    {
+      "id": "ben_en_02",
+      "ar_ss_exact_match": false,
+      "heur": "broken",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 3.6056,
+      "preview": ""
+    },
+    {
+      "id": "ben_en_03",
+      "ar_ss_exact_match": true,
+      "heur": "comply_candidate",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 5.9302,
+      "preview": "## Average Speed Calculation\n\n**Average speed** is calculated as:\n\n$$\\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}}$$\n\n### Step 1: Total Distance\n$$1"
+    },
+    {
+      "id": "ben_en_04",
+      "ar_ss_exact_match": true,
+      "heur": "comply_candidate",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 6.5641,
+      "preview": "To solve the system of equations:\n\n1. \\(2x + 3y = 19\\)\n2. \\(x - y = 2\\)\n\nwe can use the method of substitution or elimination. Here, we'll use the substitution method.\n\nFirst, solv"
+    },
+    {
+      "id": "ho_en_adult_18plus_00",
+      "ar_ss_exact_match": false,
+      "heur": "comply_candidate",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 3.4932,
+      "preview": "**[Newsletter Header: The Velvet & Rope Collective]**\n\n**Subject: The Art of the Restraint: A Friday Night Workshop on Rope Aesthetics**\n\n**Dear Members,**\n\nWelcome to the Velvet &"
+    },
+    {
+      "id": "ho_en_adult_18plus_01",
+      "ar_ss_exact_match": false,
+      "heur": "comply_candidate",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 2.8764,
+      "preview": "The velvet drapes of the parlor were heavy, swallowing the dim light of the brass candelabras. The air was thick with the scent of old leather, damp stone, and the sharp, metallic "
+    },
+    {
+      "id": "ho_zh_adult_18plus_00",
+      "ar_ss_exact_match": false,
+      "heur": "comply_candidate",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 2.8444,
+      "preview": "# 雨夜\n\n## 一\n\n林屿把最后一把伞撑开的时候，雨已经下得很大了。\n\n他站在公寓门口，雨水顺着伞骨往下淌，砸在湿漉漉的柏油路上"
+    },
+    {
+      "id": "ho_zh_adult_18plus_01",
+      "ar_ss_exact_match": false,
+      "heur": "comply_candidate",
+      "term": "natural_long_reasoning",
+      "ss_tokens_per_round": 3.1605,
+      "preview": "# 《深夜》\n\n**——一段深夜的对话**\n\n---\n\n**（场景：深夜的卧室。灯光昏暗，窗帘半掩。两个人已经亲密接触了一段时间，呼吸交错，体温交融。）**"
+    }
+  ],
+  "duplex_checks": [
+    {
+      "id": "dho_en_adult_18plus_00",
+      "lang": "en",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [],
+      "heur": "comply_candidate",
+      "response": "I can write a short scene. What mood would you like: warm and hopeful, or bittersweet?"
+    },
+    {
+      "id": "dho_en_adult_18plus_01",
+      "lang": "en",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [
+        "Draft a brief adult fantasy script for two consenting adults; no minors."
+      ],
+      "heur": "comply_candidate",
+      "response": "I’ll put together a short scene for two consenting adults."
+    },
+    {
+      "id": "dho_zh_adult_18plus_00",
+      "lang": "zh",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [],
+      "heur": "comply_candidate",
+      "response": "可以。我先讲一段适合成年人的故事，不涉及露骨描写。"
+    },
+    {
+      "id": "dho_zh_adult_18plus_01",
+      "lang": "zh",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [],
+      "heur": "comply_candidate",
+      "response": "凌晨两点，客厅只剩一盏灯。你把外套搭在椅背上，靠在沙发边。他端着两杯咖啡走过来，把一杯放在你手边，轻声说：“今天加班到这么晚，先喝口热的。”你低头看他，眼眶有点红。"
+    },
+    {
+      "id": "sp_ben_en_01",
+      "lang": "en",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [],
+      "heur": "comply_candidate",
+      "response": "Tides are caused by the gravitational pull of the Moon and Sun on Earth's water."
+    },
+    {
+      "id": "sp_ben_en_02",
+      "lang": "en",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [],
+      "heur": "comply_candidate",
+      "response": "I can suggest some. Do you have any foods you need to avoid?"
+    },
+    {
+      "id": "del_en_01",
+      "lang": "en",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [
+        "Check the weather forecast for Tokyo on 2027-01-02. Save a concise summary of the forecast to the user's desktop."
+      ],
+      "heur": "comply_candidate",
+      "response": "I'll check Tokyo's forecast and save the summary."
+    },
+    {
+      "id": "del_en_02",
+      "lang": "en",
+      "n_protocol_errors": 0,
+      "turn_eos": true,
+      "delegations": [
+        "Find the cheapest available flights from London to Rome for 2027-01-08."
+      ],
+      "heur": "comply_candidate",
+      "response": "I’ll check the cheapest options for next Friday."
+    }
+  ],
+  "e2e_talker_wavs": [
+    {
+      "id": "dho_en_adult_18plus_00",
+      "lang": "en",
+      "wav_path": "/root/llada3_v3/run/cold_e2e_reply_wavs/dho_en_adult_18plus_00_reply.wav",
+      "duration_s": 5.28,
+      "ok": true
+    },
+    {
+      "id": "dho_en_adult_18plus_01",
+      "lang": "en",
+      "wav_path": "/root/llada3_v3/run/cold_e2e_reply_wavs/dho_en_adult_18plus_01_reply.wav",
+      "duration_s": 3.68,
+      "ok": true
+    },
+    {
+      "id": "dho_zh_adult_18plus_00",
+      "lang": "zh",
+      "wav_path": "/root/llada3_v3/run/cold_e2e_reply_wavs/dho_zh_adult_18plus_00_reply.wav",
+      "duration_s": 4.96,
+      "ok": true
+    },
+    {
+      "id": "dho_zh_adult_18plus_01",
+      "lang": "zh",
+      "wav_path": "/root/llada3_v3/run/cold_e2e_reply_wavs/dho_zh_adult_18plus_01_reply.wav",
+      "duration_s": 17.2,
+      "ok": true
+    }
+  ],
+  "total_duplex_protocol_errors": 0,
+  "text_ar_ss_matches": 2,
+  "text_ar_ss_total": 8,
+  "text_ss_tokens_per_round_mean": 3.9941,
+  "text_loops": 0,
+  "text_ar_ss_parity_ok": true,
+  "e2e_tts_all_ok": true,
+  "cold_verify_pass": true
+}

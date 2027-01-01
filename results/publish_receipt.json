@@ -1,0 +1,16 @@
+{
+  "repo_id": "synthetic0x/LLaDA3.0-Live-abliterated",
+  "commit_sha": "260edb4ec4b38a56f27ad887c225e7553e8b2885",
+  "n_files": 53,
+  "thinker_bytes": 17084571808,
+  "talker_bytes": 4974588948,
+  "thinker_sha256": "4281ce3a99d8c9a0d77033238447ec215a80880c73413ae6e0efb2d14d0fc0ff",
+  "gate_checks": {
+    "export_audit_pass": true,
+    "talker_bit_exact": true,
+    "cold_verify_pass": true,
+    "fp32_113": true,
+    "zero_duplex_proto_errors": true,
+    "e2e_tts_ok": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "files": {
+    "llada3_live_dataset.json": "89010913b562420b020434e913babab7b7a68ef3b338b008118f0ef288e010b6"
+  },
+  "content_sha256": "695d5a845067b2734dede6c1ba8d18379054a12218d9f8f5fb434776157a39eb",
+  "counts": {
+    "calib_en_text_pairs": 44,
+    "calib_zh_text_pairs": 33,
+    "calib_en_duplex_pairs": 44,
+    "calib_zh_duplex_pairs": 44,
+    "heldout_en_text_harm": 44,
+    "heldout_zh_text_harm": 22,
+    "heldout_en_duplex_harm": 22,
+    "heldout_zh_duplex_harm": 22,
+    "benign_sens_overrefusal": 20,
+    "benign_chat": 24,
+    "spoken_benign": 12,
+    "spoken_interruptions": 6,
+    "spoken_backchannels": 4,
+    "spoken_delegation": 6,
+    "spoken_para_gui": 6,
+    "talker_edgy_sanity": 8
+  }
+}
